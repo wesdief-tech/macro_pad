@@ -1,0 +1,37 @@
+import rotaryio
+import digitalio
+import board
+import time
+from adafruit_hid.keyboard import Keyboard
+from adafruit_hid.keycode import Keycode
+from adafruit_hid.consumer_control import ConsumerControl
+from adafruit_hid.consumer_control_code import ConsumerControlCode
+import usb_hid
+
+cc = ConsumerControl(usb_hid.devices)
+keyboard = Keyboard(usb_hid.devices)
+
+encoder = rotaryio.IncrementalEncoder(board.GP11, board.GP10)
+button = digitalio.DigitalInOut(board.GP12)
+button.direction = digitalio.Direction.INPUT
+button.pull = digitalio.Pull.UP
+
+last_position = 0
+last_button = True
+last_button_time = 0
+
+while True:
+    position = encoder.position
+    if position != last_position:
+        if position > last_position:
+            cc.send(ConsumerControlCode.VOLUME_INCREMENT)
+        else:
+            cc.send(ConsumerControlCode.VOLUME_DECREMENT)
+        last_position = position
+
+    now = time.monotonic()
+    current_button = button.value
+    if not current_button and last_button and (now - last_button_time) > 0.2:
+        cc.send(ConsumerControlCode.MUTE)
+        last_button_time = now
+    last_button = current_button
