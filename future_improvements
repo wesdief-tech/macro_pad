@@ -6,3 +6,9 @@
 - smoother encoder scroling 1 step - 2 volume instead of 2 steps - 2 volume 
 - feedback leds for debugging or visual feedback 
 - case an hardware v2 or v3, oled, backlight, layer system 
+- Change the configuration without writing code—for example, via a config file on the CIRCUITPY drive.
+- magnetig cover 
+- auto standby for oled 
+
+
+*- battery and bluetooth*
