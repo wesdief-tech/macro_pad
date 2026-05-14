@@ -1,3 +1,5 @@
+# Planned
+
 - oled 
 - backlight 
 - layer button system to switch modes 
