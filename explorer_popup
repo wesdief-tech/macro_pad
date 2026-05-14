@@ -1,0 +1,15 @@
+import storage
+import usb_hid
+
+# Drive nur sichtbar wenn SW1 beim Einstecken gehalten wird
+import board
+import digitalio
+
+button = digitalio.DigitalInOut(board.GP13)
+button.direction = digitalio.Direction.INPUT
+button.pull = digitalio.Pull.UP
+
+if button.value:
+    storage.disable_usb_drive()
+
+usb_hid.enable(usb_hid.DEVICES)
