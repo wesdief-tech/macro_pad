@@ -8,7 +8,7 @@ Encoder
 - GP10 → CLK
 - GP11 → DT
 - GP12 → SW (Button)
-- + → 3.3v
+- vcc → 3.3v
 - gnd → gnd
 
 Buttons
