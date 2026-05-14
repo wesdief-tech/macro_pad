@@ -1,0 +1,85 @@
+import rotaryio
+import digitalio
+import board
+import time
+from adafruit_hid.keyboard import Keyboard
+from adafruit_hid.keycode import Keycode
+from adafruit_hid.consumer_control import ConsumerControl
+from adafruit_hid.consumer_control_code import ConsumerControlCode
+import usb_hid
+
+cc = ConsumerControl(usb_hid.devices)
+keyboard = Keyboard(usb_hid.devices)
+
+# Onboard LED
+led = digitalio.DigitalInOut(board.LED)
+led.direction = digitalio.Direction.OUTPUT
+
+def blink(times, duration=0.05):
+    for _ in range(times):
+        led.value = True
+        time.sleep(duration)
+        led.value = False
+        time.sleep(duration)
+
+# Startblinken
+blink(3)
+
+# Encoder
+encoder = rotaryio.IncrementalEncoder(board.GP21, board.GP22)
+encoder_button = digitalio.DigitalInOut(board.GP20)
+encoder_button.direction = digitalio.Direction.INPUT
+encoder_button.pull = digitalio.Pull.UP
+
+# Buttons
+button_pins = [board.GP13, board.GP14, board.GP15, board.GP16, board.GP17, board.GP18]
+buttons = []
+for pin in button_pins:
+    b = digitalio.DigitalInOut(pin)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+button_actions = [
+    [Keycode.ONE],
+    [Keycode.TWO],
+    [Keycode.THREE],
+    [Keycode.FOUR],
+    [Keycode.FIVE],
+    [Keycode.SIX],
+]
+
+last_position = 0
+last_encoder_button = True
+last_encoder_time = 0
+last_button_states = [True] * 6
+last_button_times = [0] * 6
+
+while True:
+    # Encoder Lautstärke
+    position = encoder.position
+    if position != last_position:
+        if position > last_position:
+            cc.send(ConsumerControlCode.VOLUME_INCREMENT)
+        else:
+            cc.send(ConsumerControlCode.VOLUME_DECREMENT)
+        last_position = position
+
+    # Encoder Button Mute
+    now = time.monotonic()
+    current = encoder_button.value
+    if not current and last_encoder_button and (now - last_encoder_time) > 0.2:
+        cc.send(ConsumerControlCode.MUTE)
+        blink(1)
+        last_encoder_time = now
+    last_encoder_button = current
+
+    # Buttons
+    for i, button in enumerate(buttons):
+        now = time.monotonic()
+        current = button.value
+        if not current and last_button_states[i] and (now - last_button_times[i]) > 0.2:
+            keyboard.send(*button_actions[i])
+            blink(1)
+            last_button_times[i] = now
+        last_button_states[i] = current
