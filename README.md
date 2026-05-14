@@ -2,11 +2,11 @@
 custom macropad with raspbeery pi pico and an standard config of 6 keyboard switches and an rotary encoder with button included, code is circuitpy
 
 lib used is the adafruit_hid for circuit python 10.x 
----
+
 # IMPORTANT
 with the optional **"boot.py"** file in the **"CIRCUITPY"** drive you can stop the explorer from opening and **you won`t see the pi as storage device**.
 to make the pi visible again you can **long press SW1 before botting the pi**, press till the pi shows up then release.
----
+
 # Macropad Pinout
 
 Encoder
