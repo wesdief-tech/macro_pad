@@ -5,7 +5,7 @@ lib used is the adafruit_hid for circuit python 10.x
 
 # IMPORTANT
 with the optional **"boot.py"** file in the **"CIRCUITPY"** drive you can stop the explorer from opening and **you won`t see the pi as storage device**.
-making the pi visible again can be done by **long pressing SW1 before botting the pi**, press till the pi shows up then release 
+to make the pi visible again you can **long press SW1 before botting the pi**, press till the pi shows up then release.
 
 Macropad Pinout
 Encoder
