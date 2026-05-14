@@ -3,8 +3,8 @@ import digitalio
 import board
 import time
 
-encoder = rotaryio.IncrementalEncoder(board.GP10, board.GP11)  # DT und CLK getauscht
-button = digitalio.DigitalInOut(board.GP12)
+encoder = rotaryio.IncrementalEncoder(board.GP22, board.GP21)  # DT und CLK getauscht
+button = digitalio.DigitalInOut(board.GP20)
 button.direction = digitalio.Direction.INPUT
 button.pull = digitalio.Pull.UP
 
