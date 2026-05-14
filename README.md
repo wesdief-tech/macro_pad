@@ -5,9 +5,9 @@ lib used is the adafruit_hid for circuit python 10.x
 
 Macropad Pinout
 Encoder
-- GP10 → CLK
-- GP11 → DT
-- GP12 → SW (Button)
+- GP20 → SW (Button)
+- GP21 → DT
+- GP22 → CLK
 - vcc → 3.3v
 - gnd → gnd
 
