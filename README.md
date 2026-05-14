@@ -3,6 +3,10 @@ custom macropad with raspbeery pi pico and an standard config of 6 keyboard swit
 
 lib used is the adafruit_hid for circuit python 10.x 
 
+##IMPORTANT
+with the optional **"boot.py"** file in the **"CIRCUITPY"** drive you can stop the explorer from opening and **you won`t see the pi as storage device**.
+making the pi visible again can be done by **long pressing SW1 before botting the pi**, press till the pi shows up then release 
+
 Macropad Pinout
 Encoder
 - GP20 → SW (Button)
@@ -42,9 +46,9 @@ Keycode.LEFT_SHIFT, Keycode.RIGHT_SHIFT
 Keycode.LEFT_ALT, Keycode.RIGHT_ALT
 
 ## Navigation
-Keycode.UP_ARROW, Keycode.DOWN_ARROW, Keycode.LEFT_ARROW, Keycode.RIGHT_ARROW
+Keycode.UP_ARROW, Keycode.DOWN_ARROW,** Keycode.LEFT_ARROW, Keycode.RIGHT_ARROW**
 Keycode.HOME, Keycode.END, Keycode.PAGE_UP, Keycode.PAGE_DOWN
-Keycode.INSERT, Keycode.DELETE, Keycode.BACKSPACE, Keycode.ENTER, Keycode.TAB
+Keycode.INSERT,** Keycode.DELETE**, Keycode.BACKSPACE, Keycode.ENTER, Keycode.TAB
 Keycode.ESCAPE, Keycode.SPACE
 
 ## Funktionstasten
@@ -64,18 +68,18 @@ Keycode.CAPS_LOCK, Keycode.SCROLL_LOCK, Keycode.NUM_LOCK, Keycode.PRINT_SCREEN
 Keycode.PAUSE
 
 ## Consumer Control (Medientasten, für cc.send())
-ConsumerControlCode.VOLUME_INCREMENT
-ConsumerControlCode.VOLUME_DECREMENT
-ConsumerControlCode.MUTE
-ConsumerControlCode.PLAY_PAUSE
+**ConsumerControlCode.VOLUME_INCREMENT
+ConsumerControlCode.VOLUME_DECREMENT**
+**ConsumerControlCode.MUTE**
+**ConsumerControlCode.PLAY_PAUSE**
 ConsumerControlCode.STOP
 ConsumerControlCode.SCAN_NEXT_TRACK
 ConsumerControlCode.SCAN_PREVIOUS_TRACK
 ConsumerControlCode.EJECT
 ConsumerControlCode.FAST_FORWARD
 ConsumerControlCode.REWIND
-ConsumerControlCode.BRIGHTNESS_INCREMENT
-ConsumerControlCode.BRIGHTNESS_DECREMENT
+**ConsumerControlCode.BRIGHTNESS_INCREMENT
+ConsumerControlCode.BRIGHTNESS_DECREMENT**
 
 ## Kombis Beispiele
 [Keycode.CONTROL, Keycode.C]                        # Kopieren
