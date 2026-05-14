@@ -9,7 +9,7 @@ Encoder
 - GP11 → DT
 - GP12 → SW (Button)
 - + → 3.3v
--gnd → gnd
+- gnd → gnd
 
 Buttons
 - GP13 → SW1
