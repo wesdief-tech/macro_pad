@@ -11,8 +11,8 @@ import usb_hid
 cc = ConsumerControl(usb_hid.devices)
 keyboard = Keyboard(usb_hid.devices)
 
-encoder = rotaryio.IncrementalEncoder(board.GP11, board.GP10)
-button = digitalio.DigitalInOut(board.GP12)
+encoder = rotaryio.IncrementalEncoder(board.GP21, board.GP22)
+button = digitalio.DigitalInOut(board.GP20)
 button.direction = digitalio.Direction.INPUT
 button.pull = digitalio.Pull.UP
 
