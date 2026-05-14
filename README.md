@@ -2,12 +2,13 @@
 custom macropad with raspbeery pi pico and an standard config of 6 keyboard switches and an rotary encoder with button included, code is circuitpy
 
 lib used is the adafruit_hid for circuit python 10.x 
-
+---
 # IMPORTANT
 with the optional **"boot.py"** file in the **"CIRCUITPY"** drive you can stop the explorer from opening and **you won`t see the pi as storage device**.
 to make the pi visible again you can **long press SW1 before botting the pi**, press till the pi shows up then release.
+---
+# Macropad Pinout
 
-Macropad Pinout
 Encoder
 - GP20 → SW (Button)
 - GP21 → DT
@@ -31,12 +32,12 @@ OLED
 
 
 
-# Keycode Referenz
+# Keycodes 
 
-## Buchstaben
+## Letters 
 Keycode.A bis Keycode.Z
 
-## Zahlen
+## Numbers
 Keycode.ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT, NINE, ZERO
 
 ## Modifier
@@ -51,8 +52,8 @@ Keycode.HOME, Keycode.END, Keycode.PAGE_UP, Keycode.PAGE_DOWN
 Keycode.INSERT,** Keycode.DELETE**, Keycode.BACKSPACE, Keycode.ENTER, Keycode.TAB
 Keycode.ESCAPE, Keycode.SPACE
 
-## Funktionstasten
-Keycode.F1 bis Keycode.F12
+## funktion keys
+Keycode.F1 to Keycode.F12
 
 ## Numpad
 Keycode.KEYPAD_ZERO bis Keycode.KEYPAD_NINE
@@ -60,14 +61,14 @@ Keycode.KEYPAD_PLUS, Keycode.KEYPAD_MINUS
 Keycode.KEYPAD_ASTERISK, Keycode.KEYPAD_FORWARD_SLASH
 Keycode.KEYPAD_ENTER, Keycode.KEYPAD_PERIOD
 
-## Sonderzeichen
+## special symboles
 Keycode.MINUS, Keycode.EQUALS, Keycode.LEFT_BRACKET, Keycode.RIGHT_BRACKET
 Keycode.BACKSLASH, Keycode.SEMICOLON, Keycode.QUOTE
 Keycode.GRAVE_ACCENT, Keycode.COMMA, Keycode.PERIOD, Keycode.FORWARD_SLASH
 Keycode.CAPS_LOCK, Keycode.SCROLL_LOCK, Keycode.NUM_LOCK, Keycode.PRINT_SCREEN
 Keycode.PAUSE
 
-## Consumer Control (Medientasten, für cc.send())
+## Consumer Control (Mediabuttons, for cc.send())
 **ConsumerControlCode.VOLUME_INCREMENT
 ConsumerControlCode.VOLUME_DECREMENT**
 **ConsumerControlCode.MUTE**
@@ -81,7 +82,7 @@ ConsumerControlCode.REWIND
 **ConsumerControlCode.BRIGHTNESS_INCREMENT
 ConsumerControlCode.BRIGHTNESS_DECREMENT**
 
-## Kombis Beispiele
+## combi examples
 [Keycode.CONTROL, Keycode.C]                        # Kopieren
 [Keycode.CONTROL, Keycode.V]                        # Einfügen
 [Keycode.CONTROL, Keycode.Z]                        # Rückgängig
