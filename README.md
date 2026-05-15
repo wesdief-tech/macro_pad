@@ -15,11 +15,15 @@ Buttons
 - GPIO 10 → SW1
 - GPIO 11 → SW2
 - GPIO 12 → SW3
-- GPIO 13 → SW4                                       [sw1] [sw6]    [enc]      [GPIO 10] [GPIO 13]  [GPIO 20]
-- GPIO 14 → SW5                                       [sw2] [sw5]               [GPIO 11] [GPIO 14]
-- GPIO 15 → SW6                                       [sw3] [sw4] [sw7][sw8]    [GPIO 12] [GPIO 15]  [GPIO 16] [GPIO 17]
+- GPIO 13 → SW4                                     
+- GPIO 14 → SW5                                  
+- GPIO 15 → SW6                                    
 - GPIO 16 → SW7 (extra) 
 - GPIO 17 → SW8 (extra)
+
+ [sw1] [sw6]    [enc]  -  [GPIO 10] [GPIO 13]  [GPIO 20]
+[sw2] [sw5]            -  [GPIO 11] [GPIO 14]
+[sw3] [sw4] [sw7][sw8] -  [GPIO 12] [GPIO 15]  [GPIO 16] [GPIO 17]
   
 OLED
 - GPIO 4 → SDA
