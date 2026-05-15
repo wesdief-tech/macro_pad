@@ -22,17 +22,16 @@ def blink(times, duration=0.05):
         led.value = False
         time.sleep(duration)
 
-# Startblinken
 blink(3)
 
 # Encoder
-encoder = rotaryio.IncrementalEncoder(board.GP21, board.GP22)
+encoder = rotaryio.IncrementalEncoder(board.GP21, board.GP22, divisor=2)
 encoder_button = digitalio.DigitalInOut(board.GP20)
 encoder_button.direction = digitalio.Direction.INPUT
 encoder_button.pull = digitalio.Pull.UP
 
-# Buttons
-button_pins = [board.GP13, board.GP14, board.GP15, board.GP16, board.GP17, board.GP18]
+# Haupt Buttons GP10-GP15
+button_pins = [board.GP10, board.GP11, board.GP12, board.GP13, board.GP14, board.GP15]
 buttons = []
 for pin in button_pins:
     b = digitalio.DigitalInOut(pin)
@@ -49,11 +48,28 @@ button_actions = [
     [Keycode.SIX],
 ]
 
+# Extra Buttons GP16 Links, GP17 Rechts
+extra_left = digitalio.DigitalInOut(board.GP16)
+extra_left.direction = digitalio.Direction.INPUT
+extra_left.pull = digitalio.Pull.UP
+
+extra_right = digitalio.DigitalInOut(board.GP17)
+extra_right.direction = digitalio.Direction.INPUT
+extra_right.pull = digitalio.Pull.UP
+
+button_debounce = [0.05] * 6
+encoder_debounce = 0.1
+extra_debounce = 0.05
+
 last_position = 0
 last_encoder_button = True
 last_encoder_time = 0
 last_button_states = [True] * 6
 last_button_times = [0] * 6
+last_extra_left = True
+last_extra_right = True
+last_extra_left_time = 0
+last_extra_right_time = 0
 
 while True:
     # Encoder Lautstärke
@@ -68,18 +84,36 @@ while True:
     # Encoder Button Mute
     now = time.monotonic()
     current = encoder_button.value
-    if not current and last_encoder_button and (now - last_encoder_time) > 0.2:
+    if not current and last_encoder_button and (now - last_encoder_time) > encoder_debounce:
         cc.send(ConsumerControlCode.MUTE)
         blink(1)
         last_encoder_time = now
     last_encoder_button = current
 
-    # Buttons
+    # Haupt Buttons
     for i, button in enumerate(buttons):
         now = time.monotonic()
         current = button.value
-        if not current and last_button_states[i] and (now - last_button_times[i]) > 0.2:
+        if not current and last_button_states[i] and (now - last_button_times[i]) > button_debounce[i]:
             keyboard.send(*button_actions[i])
             blink(1)
             last_button_times[i] = now
         last_button_states[i] = current
+
+    # Extra Button Links GP16
+    now = time.monotonic()
+    current = extra_left.value
+    if not current and last_extra_left and (now - last_extra_left_time) > extra_debounce:
+        keyboard.send(Keycode.LEFT_ARROW)
+        blink(1)
+        last_extra_left_time = now
+    last_extra_left = current
+
+    # Extra Button Rechts GP17
+    now = time.monotonic()
+    current = extra_right.value
+    if not current and last_extra_right and (now - last_extra_right_time) > extra_debounce:
+        keyboard.send(Keycode.RIGHT_ARROW)
+        blink(1)
+        last_extra_right_time = now
+    last_extra_right = current
