@@ -5,23 +5,25 @@ lib used is the adafruit_hid for circuit python 10.x
 
 Macropad Pinout
 Encoder
-- GP20 → SW (Button)
-- GP21 → DT
-- GP22 → CLK
+- GPIO 20 → SW (Button)
+- GPIO 21 → DT
+- GPIO 22 → CLK
 - vcc → 3.3v
 - gnd → gnd
 
 Buttons
-- GP13 → SW1
-- GP14 → SW2
-- GP15 → SW3
-- GP16 → SW4
-- GP17 → SW5
-- GP18 → SW6
+- GPIO 10 → SW1
+- GPIO 11 → SW2
+- GPIO 12 → SW3
+- GPIO 13 → SW4                                       [sw1] [sw6]    [enc]      [GPIO 10] [GPIO 13]  [GPIO 20]
+- GPIO 14 → SW5                                       [sw2] [sw5]               [GPIO 11] [GPIO 14]
+- GPIO 15 → SW6                                       [sw3] [sw4] [sw7][sw8]    [GPIO 12] [GPIO 15]  [GPIO 16] [GPIO 17]
+- GPIO 16 → SW7 (extra) 
+- GPIO 17 → SW8 (extra)
   
 OLED
-- GP4 → SDA
-- GP5 → SCL
+- GPIO 4 → SDA
+- GPIO 5 → SCL
 - 3.3V → VCC
 - GND → GND
 
