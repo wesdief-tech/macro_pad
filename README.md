@@ -17,12 +17,16 @@ Encoder
 - gnd → gnd
 
 Buttons
-- GP13 → SW1
-- GP14 → SW2
-- GP15 → SW3
-- GP16 → SW4
-- GP17 → SW5
-- GP18 → SW6
+- GP10 → SW1
+- GP11 → SW2
+- GP12 → SW3
+- GP13 → SW4
+- GP14 → SW5
+- GP15 → SW6
+- GP16 → SW7 (extra)
+- GP18 → SW8 (extra)
+
+
   
 OLED
 - GP4 → SDA
