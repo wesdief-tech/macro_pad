@@ -40,12 +40,12 @@ for pin in button_pins:
     buttons.append(b)
 
 button_actions = [
-    [Keycode.ONE],
-    [Keycode.TWO],
-    [Keycode.THREE],
+    [Keycode.CONTROL, Keycode.N], #new window
+    [Keycode.CONTROL, Keycode.Y],
+    [],
     [Keycode.FOUR],
-    [Keycode.FIVE],
-    [Keycode.SIX],
+    [Keycode.WINDOWS, Keycode.D], #show homescreen
+    [Keycode.CONTROL, Keycode.T], #new tab
 ]
 
 # Extra Buttons GP16 Links, GP17 Rechts
@@ -57,9 +57,9 @@ extra_right = digitalio.DigitalInOut(board.GP17)
 extra_right.direction = digitalio.Direction.INPUT
 extra_right.pull = digitalio.Pull.UP
 
-button_debounce = [0.05] * 6
+button_debounce = [0.01] * 6
 encoder_debounce = 0.1
-extra_debounce = 0.05
+extra_debounce = 0.01
 
 last_position = 0
 last_encoder_button = True
@@ -86,7 +86,6 @@ while True:
     current = encoder_button.value
     if not current and last_encoder_button and (now - last_encoder_time) > encoder_debounce:
         cc.send(ConsumerControlCode.MUTE)
-        blink(1)
         last_encoder_time = now
     last_encoder_button = current
 
@@ -96,7 +95,6 @@ while True:
         current = button.value
         if not current and last_button_states[i] and (now - last_button_times[i]) > button_debounce[i]:
             keyboard.send(*button_actions[i])
-            blink(1)
             last_button_times[i] = now
         last_button_states[i] = current
 
@@ -105,7 +103,6 @@ while True:
     current = extra_left.value
     if not current and last_extra_left and (now - last_extra_left_time) > extra_debounce:
         keyboard.send(Keycode.LEFT_ARROW)
-        blink(1)
         last_extra_left_time = now
     last_extra_left = current
 
@@ -114,6 +111,5 @@ while True:
     current = extra_right.value
     if not current and last_extra_right and (now - last_extra_right_time) > extra_debounce:
         keyboard.send(Keycode.RIGHT_ARROW)
-        blink(1)
         last_extra_right_time = now
     last_extra_right = current
