@@ -1,6 +1,6 @@
 # macro_pad
 
-<disclaimer: some parts are writen with AI. this repository is for privat data collection and experimentation ONLY.>
+> disclaimer: some parts are writen with AI. this repository is for privat data collection and experimentation ONLY.
 
 custom macropad with raspbeery pi pico and an standard config of 6 keyboard switches and an rotary encoder with button included, code is circuitpy
 
